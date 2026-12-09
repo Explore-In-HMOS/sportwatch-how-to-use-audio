@@ -1,0 +1,252 @@
+.container {
+  width: 454px;
+  height: 454px;
+  background-color: #000000;
+}
+
+.swiper {
+  width: 454px;
+  height: 454px;
+}
+
+.page {
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  width: 454px;
+  height: 454px;
+  background-color: #000000;
+}
+
+.section-label {
+  font-size: 24px;
+  color: #888888;
+  letter-spacing: 4px;
+  text-align: center;
+  margin-top: 30px;
+  margin-bottom: 10px;
+}
+
+.track-name {
+  width: 380px;
+  height: 44px;
+  font-size: 34px;
+  color: #ffffff;
+  text-align: center;
+  margin-bottom: 4px;
+}
+
+.artist-name {
+  font-size: 22px;
+  color: #888888;
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.status-pill {
+  width: 160px;
+  height: 40px;
+  background-color: #0f2818;
+  border-radius: 20px;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.status-text {
+  font-size: 22px;
+  color: #3da76a;
+  text-align: center;
+}
+
+.progress-wrap {
+  width: 320px;
+  height: 6px;
+  margin-top: 18px;
+  margin-bottom: 18px;
+}
+
+.progress-bar {
+  width: 320px;
+  height: 6px;
+  color: #3a8dde;
+  background-color: #1f1f1f;
+}
+
+.counter-text {
+  font-size: 24px;
+  color: #ffffff;
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.track-list {
+  width: 400px;
+  height: 160px;
+  margin-bottom: 12px;
+}
+
+.track-item-wrap {
+  width: 400px;
+  height: 56px;
+}
+
+.track-item {
+  flex-direction: row;
+  align-items: center;
+  width: 400px;
+  height: 50px;
+  background-color: #141414;
+  border-radius: 10px;
+  margin-bottom: 6px;
+}
+
+.track-active {
+  background-color: #0d2840;
+}
+
+.track-accent {
+  width: 6px;
+  height: 50px;
+  background-color: #141414;
+  border-radius: 3px;
+}
+
+.track-accent-on {
+  background-color: #3a8dde;
+}
+
+.track-label {
+  font-size: 24px;
+  color: #7a7a7a;
+  margin-left: 20px;
+}
+
+.track-label-on {
+  color: #ffffff;
+}
+
+.volume-number {
+  font-size: 90px;
+  color: #ffffff;
+  text-align: center;
+  margin-top: 4px;
+  margin-bottom: 0px;
+}
+
+.volume-percent-label {
+  font-size: 20px;
+  color: #5a5a5a;
+  letter-spacing: 3px;
+  text-align: center;
+  margin-bottom: 18px;
+}
+
+.volume-slider-row {
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  width: 454px;
+  height: 90px;
+  margin-bottom: 8px;
+}
+
+.vol-handle-wrap {
+  width: 70px;
+  height: 70px;
+  align-items: center;
+  justify-content: center;
+  margin-left: 4px;
+  margin-right: 4px;
+}
+
+.vol-handle-img {
+  width: 70px;
+  height: 70px;
+}
+
+.vol-slider {
+  width: 220px;
+  height: 32px;
+  color: #1a1a1a;
+  selected-color: #3a8dde;
+  block-color: #ffffff;
+}
+
+.control-row {
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  width: 454px;
+  height: 110px;
+  margin-top: 24px;
+}
+
+.control-row-2 {
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  width: 454px;
+  height: 110px;
+  margin-top: 4px;
+}
+
+.btn-primary-wrap {
+  width: 90px;
+  height: 90px;
+  align-items: center;
+  justify-content: center;
+  margin-left: 14px;
+  margin-right: 14px;
+}
+
+.btn-primary-img {
+  width: 90px;
+  height: 90px;
+}
+
+.btn-secondary-wrap {
+  width: 70px;
+  height: 70px;
+  align-items: center;
+  justify-content: center;
+  margin-left: 14px;
+  margin-right: 14px;
+}
+
+.btn-secondary-img {
+  width: 70px;
+  height: 70px;
+}
+
+.indicator-row {
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  width: 454px;
+  height: 24px;
+  top: 422px;
+}
+
+.indicator-dot {
+  width: 12px;
+  height: 8px;
+  border-radius: 4px;
+  margin-left: 4px;
+  margin-right: 4px;
+}
+
+.loading-screen {
+  width: 454px;
+  height: 454px;
+  background-color: #000000;
+  justify-content: center;
+  align-items: center;
+}
+
+.loading-text {
+  font-size: 32px;
+  color: #ffffff;
+  text-align: center;
+  letter-spacing: 4px;
+}

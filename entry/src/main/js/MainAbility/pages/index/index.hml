@@ -1,0 +1,121 @@
+<stack class="container" style="width : {{ screenW }}; height : {{ screenH }};">
+
+    <div if="{{ loading }}" class="loading-screen" style="width : {{ screenW }}; height : {{ screenH }};">
+        <text class="loading-text">Loading...</text>
+    </div>
+
+    <swiper if="{{ !loading }}" class="swiper" index="{{ currentPage }}"
+            indicator="false" autoplay="false" loop="false"
+            duration="300" onchange="onPageChange"
+            style="width : {{ screenW }}; height : {{ screenH }};">
+
+        <div class="page" style="width : {{ screenW }}; height : {{ screenH }};">
+            <text class="section-label" style="margin-top : {{ topGap }};">NOW PLAYING</text>
+
+            <marquee class="track-name" scrollamount="20" style="width : {{ contentW }};">
+                {{ currentTrackName }}
+            </marquee>
+
+            <text class="artist-name">{{ currentArtist }}</text>
+
+            <div class="status-pill">
+                <text class="status-text" style="color : {{ statusColor }};">{{ statusText }}</text>
+            </div>
+
+            <div class="progress-wrap" style="width : {{ progressW }};">
+                <progress class="progress-bar" type="horizontal"
+                          percent="{{ progressPercent }}"
+                          style="width : {{ progressW }};"></progress>
+            </div>
+
+            <div class="control-row" style="width : {{ screenW }}; margin-top : {{ controlGap }};">
+                <div class="btn-secondary-wrap" onclick="pauseAudio">
+                    <image class="btn-secondary-img" src="/common/btn_pause.png"></image>
+                </div>
+                <div class="btn-primary-wrap" onclick="playCurrent">
+                    <image class="btn-primary-img" src="/common/btn_play.png"></image>
+                </div>
+                <div class="btn-secondary-wrap" onclick="stopAudio">
+                    <image class="btn-secondary-img" src="/common/btn_stop.png"></image>
+                </div>
+            </div>
+        </div>
+
+        <div class="page" style="width : {{ screenW }}; height : {{ screenH }};">
+            <text class="section-label" style="margin-top : {{ topGap }};">PLAYLIST</text>
+            <text class="counter-text">{{ musicLen }} tracks</text>
+
+            <list class="track-list" style="width : {{ listW }}; height : {{ listH }};">
+                <list-item for="{{ (idx, item) in musicList }}"
+                           class="track-item-wrap"
+                           type="trackrow"
+                           style="width : {{ listW }};">
+
+                    <div if="{{ idx === currentIndex }}"
+                         class="track-item track-active"
+                         style="width : {{ listW }};"
+                         onclick="selectTrack({{ idx }})">
+                        <div class="track-accent track-accent-on"></div>
+                        <text class="track-label track-label-on">{{ item.uri }}</text>
+                    </div>
+
+                    <div else
+                         class="track-item"
+                         style="width : {{ listW }};"
+                         onclick="selectTrack({{ idx }})">
+                        <div class="track-accent"></div>
+                        <text class="track-label">{{ item.uri }}</text>
+                    </div>
+
+                </list-item>
+            </list>
+
+            <div class="control-row-2" style="width : {{ screenW }};">
+                <div class="btn-secondary-wrap" onclick="prevTrack">
+                    <image class="btn-secondary-img" src="/common/btn_prev.png"></image>
+                </div>
+                <div class="btn-primary-wrap" onclick="playCurrent">
+                    <image class="btn-primary-img" src="/common/btn_play.png"></image>
+                </div>
+                <div class="btn-secondary-wrap" onclick="nextTrack">
+                    <image class="btn-secondary-img" src="/common/btn_next.png"></image>
+                </div>
+            </div>
+        </div>
+
+        <div class="page" style="width : {{ screenW }}; height : {{ screenH }};">
+            <text class="section-label" style="margin-top : {{ topGap }};">VOLUME</text>
+
+            <text class="volume-number" style="margin-top : {{ volumeGap }};">{{ volumeVal }}</text>
+            <text class="volume-percent-label">PERCENT</text>
+
+            <div class="volume-slider-row" style="width : {{ screenW }};">
+                <div class="vol-handle-wrap" onclick="reduceVolume">
+                    <image class="vol-handle-img" src="/common/btn_minus.png"></image>
+                </div>
+                <slider class="vol-slider"
+                        min="0" max="100" step="1"
+                        value="{{ volumeVal }}"
+                        onchange="volumeChange"
+                        style="width : {{ sliderW }};"></slider>
+                <div class="vol-handle-wrap" onclick="addVolume">
+                    <image class="vol-handle-img" src="/common/btn_plus.png"></image>
+                </div>
+            </div>
+        </div>
+
+    </swiper>
+
+    <div if="{{ !loading }}" class="indicator-row" style="width : {{ screenW }}; top : {{ indicatorTop }};">
+        <div class="indicator-dot"
+             style="background-color : {{ currentPage === 0 ? '#3a8dde' : '#3a3a3a' }};
+                     width : {{ currentPage === 0 ? '28px' : '12px' }};"></div>
+        <div class="indicator-dot"
+             style="background-color : {{ currentPage === 1 ? '#3a8dde' : '#3a3a3a' }};
+                     width : {{ currentPage === 1 ? '28px' : '12px' }};"></div>
+        <div class="indicator-dot"
+             style="background-color : {{ currentPage === 2 ? '#3a8dde' : '#3a3a3a' }};
+                     width : {{ currentPage === 2 ? '28px' : '12px' }};"></div>
+    </div>
+
+</stack>
